@@ -1,0 +1,641 @@
+\chapter{初识openharmony}
+
+\section{搭建开发环境}
+\subsection{任务提出}
+OpenHarmony需使用Ubuntu系统进行源码的开发、编译，然而很多开发者习惯于使用Windows系统进行代码的编辑。因此，本书提供Ubuntu系统镜像用于快速构建OpenHarmony代码开发环境，确保能够正常支持Visual Studio Code对Ubuntu下的源码进行开发、编译等操作。
+
+\subsection{任务分析}
+OpenHarmony支持 C/C++ 语言开发，采用 Windows+Ubuntu 混合开发模式，本任务具体实施分析如下：
+
+\begin{myenum}
+\item 下载并安装VMware虚拟机；
+\item 按照向导导入本书制作的Ubuntu系统镜像；
+\item Visual Studio Code软件打开源码路径并了解OpenHarmony的源码目录结构。
+\end{myenum}
+
+\subsection{知识准备}
+\subsubsection*{1.3.1 理解OpenHarmony的重要性}
+开放原子开源基金会下属的“OpenHarmony项目群工作委员会”在2022年预测，在未来5～8年，OpenHarmony的装机量将达到20亿台，其在手机操作系统中可以进入前三名，而在物联网（IoT）领域也会进入前三名，开发者的数量将增加到1000万人以上。OpenHarmony的市场规模预测如图所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.62014in,height=1.93681in]{Figures/unit1/image1.jpeg}
+\caption{OpenHarmony的市场规模预测}
+\end{figure}
+
+这里总结了多个行业，我们挑选其中的一部分展开介绍。比如，在金融行业中，典型的设备有POS机、柜面清设备等。金融行业对设备的需求量能够达到4285万台左右。当然，我们都知道，金融行业的诉求是非常明确的。首先，必须要自主可控；其次，要做到安全可信。再如，在教育行业中，手写笔、电子学生证、教学大屏等都是典型的设备。这个行业对设备的需求量能够达到6000万台，这是一个很庞大的体量。教育行业的诉求是，要具备多设备互动能力，而且要具备很好的易用性。请记住，有需求就会有市场，有市场就会有机会，并且机会从来都是留给有准备的人，在风口上翱翔的是有准备的“牛”。
+
+\subsubsection*{1.3.2 OpenHarmony南北向开发}
+南向开发和北向开发都是业内的专有名词。
+
+首先，什么叫南向开发呢？南向开发指的是软硬件结合的智能终端设备开发，也就是我们通常所说的嵌入式开发。在一般情况下，南向开发会使用C语言或\href{https://c.biancheng.net/cplus/}{C++}语言，它注重的是硬件操作和能力封装。比如：
+
+\begin{quote}
+（1）控制可编程LED（Light Emitting Diode，发光二极管）灯的亮灭（硬件操作）；\\
+（2）读取按键的状态（硬件操作）；\\
+（3）控制蜂鸣器发声（硬件操作）；\\
+（4）为数字温湿度传感器编写驱动程序（能力封装）；\\
+（5）编写OLED（Organic Light-Emitting Diode，有机发光二极管）显示屏驱动程序（能力封装）。
+\end{quote}
+
+北向开发在通常情况下指的是纯软件的应用开发。当然，我们也可以简单地将其理解为App开发。在一般情况下，北向开发会用到Java、JavaScript、TypeScript、eTS等语言，它注重的是业务逻辑。
+
+北向开发的目标是实现应用的功能，从而满足客户的需求，这是南向开发和北向开发的主要区别。其实，有一个很好记的口诀，就是“上北下南”。上层开发属于北向开发，下层开发属于南向开发，这就叫“上北下南”。
+
+\subsubsection*{1.3.3 OpenHarmony系统类型}
+OpenHarmony是一个跨设备的操作系统，可以运行在不同体量的硬件设备上：
+
+\begin{itemize}
+\item 如果硬件资源有限，OpenHarmony就会变得很精简；
+\item 如果硬件资源丰富，OpenHarmony就会变得很庞大。
+\end{itemize}
+
+于是，OpenHarmony就形成了不同类型的系统。在入门阶段，第一时间搞清楚OpenHarmony的系统类型是很重要的，这与您去星巴克买咖啡要分清楚“中杯、大杯、超大杯”是一个道理。目前，OpenHarmony分为轻量系统、小型系统和标准系统三种类型。
+
+（1）\textbf{轻量系统（Mini System）}
+
+轻量系统面向的是MCU（Microcontroller Unit，微控制单元）类型的处理器，比如Arm Cortex-M、RISC-V的32位处理器等。我们都知道，这类处理器的硬件资源是极其有限的。OpenHarmony的轻量系统被打造得“身轻如燕”，支持的设备的最小内存可以低至128KB，同时可以做到提供多种轻量级的网络协议、轻量级的图形框架和丰富的IoT（Internet of Things，物联网）总线读写部件等。仅凭128KB的内存就可以做这么多事情，可谓是“麻雀虽小，五脏俱全”。轻量系统面向的产品其实很丰富，比如智能家居领域的连接类模组、传感器类的设备，以及穿戴类的设备等。在这三种类型的系统中，轻量系统相对简单易学、硬件成本相对较低，是入门OpenHarmony的首选系统类型。典型的轻量系统产品如图所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.14792in,height=2.08611in]{Figures/unit1/image2.jpeg}
+\caption{轻量系统产品}
+\end{figure}
+
+（2）\textbf{小型系统（Small System）}
+
+小型系统面向应用处理器，比如Arm的Cortex-A处理器。这时，OpenHarmony的小型系统支持的设备的最小内存是1MB。在轻量系统的基础上，小型系统可以提供更好的安全能力、标准的图形框架和视频编解码能力等。小型系统面向的产品主要是智能家居领域的IP Camera、电子猫眼、路由器，以及智慧出行领域的行车记录仪等。典型的小型系统产品如图所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.07917in,height=2.14444in]{Figures/unit1/image3.jpeg}
+\caption{小型系统产品}
+\end{figure}
+
+（3）\textbf{标准系统（Standard System）}
+
+与小型系统一样，标准系统也面向应用处理器，比如Arm的Cortex-A处理器。在一般情况下，OpenHarmony标准系统支持的设备的最小内存是128MB。标准系统在小型系统的基础上可以提供更强的交互能力、3D的GPU（Graphics Processing Unit，图形处理器）加速和硬件合成能力等，还提供了更多的控件，以及动效更丰富的图形能力和完整的应用框架。标准系统面向的产品包括高端冰箱的显示屏、汽车的中控屏等，如图所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.76806in,height=2.49583in]{Figures/unit1/image4.jpeg}
+\caption{标准系统产品}
+\end{figure}
+
+OpenHarmony当前仅定义了三种基础系统类型，设备开发者通过选择基础系统类型完成必选组件集配置后，便可实现其最小系统的开发。这三种基础系统类型的参考定义总结如下表。
+
+\begin{table}[H]
+\centering
+\caption{基础系统类型的参考定义总结}
+\begin{tabular}{|p{1.4cm}|p{3.8cm}|p{1.4cm}|p{5.2cm}|}
+\hline
+类型 & 处理器 & 最小内存 & 描述 \\
+\hline
+轻量系统 & MCU类处理器（例如Arm Cortex-M、RISC-V 32位的设备） & 128KiB & 提供多种轻量级网络协议、轻量级的图形框架，以及丰富的IoT总线读写部件等。可支撑的产品如智能家居领域的连接类模组、传感器设备、穿戴类设备等。 \\
+\hline
+小型系统 & 应用处理器（例如Arm Cortex-A的设备） & 1MiB & 提供更高的安全能力、标准的图形框架、视频编解码的多媒体能力。可支撑的产品如智能家居领域的IP Camera、电子猫眼、路由器以及智慧出行域的行车记录仪等。 \\
+\hline
+标准系统 & 应用处理器（例如Arm Cortex-A的设备） & 128MiB & 提供增强的交互能力、3D GPU以及硬件合成能力、更多控件以及动效更丰富的图形能力、完整的应用框架。可支撑的产品如高端的冰箱显示屏。 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{1.3.4 LiteOS-M轻量系统内核架构}
+LiteOS-M内核架构如图所示，包含硬件相关层以及硬件无关层，图中硬件相关层即硬件抽象层HAL（Hardware Abstraction Layer）负责与硬件适配，按不同编译工具链、芯片架构分类，提供统一的HAL接口，提升了硬件易适配性，满足AIoT类型丰富的硬件和编译工具链的拓展；
+
+其他模块属于硬件无关层，其中基础内核模块提供基础能力，扩展模块提供网络、文件系统等组件能力，还提供错误处理、调测等能力，内核抽象层KAL（Kernel Abstraction Layer）模块提供统一的标准接口。Cortex微控制器软件的接口标准CMSIS（Cortex Microcontroller Software Interface Standard），对于那些基于ARM Cortex处理器的微控制器独立于供应商的硬件抽象层。它包含多个组件层，其中之一是RTOS层，该层定义了一套通用及标准化的RTOS API接口，减少了应用开发者对特定RTOS的依赖，方便用户软件的移植重用。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=3.89931in,height=2.79583in]{Figures/unit1/image5.png}
+\caption{LiteOS-M内核架构}
+\end{figure}
+
+LiteOS-M内核各模块依赖关系如图所示。底层内核架构层处理Cortex-M/RISC-V硬件底层（寄存器、中断等），通过HAL屏蔽芯片差异；中间内核层实现任务/队列/事件等核心实时功能，组件层按需集成网络（TCP/IP、MQTT）、文件系统（FAT32等）扩展模块；工具集提供错误处理、调试日志辅助；顶层KAL（CMSIS/POSIX）通过标准化接口，确保跨芯片、工具链、操作系统的可移植性。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=3.8in,height=3.24653in]{Figures/unit1/image6.png}
+\caption{LiteOS-M内核模块依赖关系}
+\end{figure}
+
+CPU体系架构分为通用架构定义和特定架构定义两层，通用架构定义层为所有体系架构都需要支持和实现的接口，特定架构定义层为特定体系架构所特有的部分。在新增一个体系架构的时候，必须需要实现通用架构定义层，如果该体系架构还有特有的功能，可以在特定架构定义层来实现。
+
+LiteOS-M目前已经支持ARM Cortex-M3、ARM Cortex-M4、ARM Cortex-M7、ARM Cortex M33、RISC-V、Xtensa、C-SKY等主流架构。
+
+在开发板配置文件target\_config.h配置系统时钟、每秒Tick数，可以对任务、内存、IPC、异常处理模块进行裁剪配置。系统启动时，根据配置进行指定模块的初始化。内核启动流程包含外设初始化、系统时钟配置、内核初始化、操作系统启动等，如\textbf{错误!未找到引用源。}所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33858in,height=2.66142in]{Figures/unit1/image7.png}
+\caption{系统启动流程}
+\end{figure}
+
+\subsubsection*{1.3.5 OpenHarmony源码获取概述}
+OpenHarmony是由开放原子开源基金会孵化及运营的开源项目，目标是面向全场景、全连接、全智能时代，基于开源的方式，搭建一个智能终端设备操作系统的框架和平台，促进万物互联产业的繁荣发展。
+
+本书将介绍如何获取OpenHarmony源码并说明OpenHarmony的源码目录结构。OpenHarmony的代码以组件的形式开放，开发者可以通过如下其中一种方式获取：
+
+获取方式1：从码云gitee或GitHub代码仓库获取。通过repo或git工具从代码仓库中下载，此方式可获取最新代码。
+
+获取方式2：通过DevEco Marketplace网站获取。访问DevEco Marketplace网站，查找满足需求的开源发行版，直接下载（或者定制后下载），再通过hpm-cli命令工具将所需的组件及工具链下载、安装到本地。
+
+获取方式3：从镜像站点下载归档后的发行版压缩文件。如果要获取旧版本的源码，也可通过此方式获取，此方式下载速度较快。
+
+代码托管平台仓库地址：gitee：\url{https://gitee.com/OpenHarmony}
+
+2025-09-15整体迁移至gitcode：\url{https://gitcode.com/openharmony}
+
+github：\url{https://github.com/OpenHarmony}（需要代理加速下载速度）
+
+\subsection{任务实现}
+\subsubsection*{1.4.1 安装VMware虚拟机}
+将下载好的虚拟机压缩包进行解压并得到VMware安装包以及注册码，双击安装包开始进入VMware的安装步骤。
+
+（1）在欢迎使用VMware Workstation Pro安装向导中点击下一步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43044in]{Figures/unit1/image8.png}
+\caption{VMware Workstation安装向导}
+\end{figure}
+
+（2）最终用户协议点击我接受许可协议中的条款，之后点击下一步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43328in]{Figures/unit1/image9.png}
+\caption{VMware Workstation用户协议}
+\end{figure}
+
+（3）兼容性设置点击自动安装Windows Hypervisor Platform之后再点击下一步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43247in]{Figures/unit1/image10.png}
+\caption{VMware Workstation兼容性设置}
+\end{figure}
+
+（4）选择安装位置，建议不要放在C盘，将VMware Workstation控制台工具添加到系统PATH中打勾，之后点击下一步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43888in]{Figures/unit1/image11.png}
+\caption{VMware Workstation安装路径设置}
+\end{figure}
+
+（5）用户体验按照默认两个都打勾之后点击下一步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43167in]{Figures/unit1/image12.png}
+\caption{VMware Workstation用户体验设置}
+\end{figure}
+
+（6）快捷方式全部选择即可然后点击下一步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43348in]{Figures/unit1/image13.png}
+\caption{VMware Workstation快捷方式设置}
+\end{figure}
+
+（7）接下来会出现已准备好安装VMware Workstation Pro然后点击安装。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.43327in]{Figures/unit1/image14.png}
+\caption{VMware Workstation安装确认}
+\end{figure}
+
+（8）接下来会进入安装等待的时间。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.42688in]{Figures/unit1/image15.png}
+\caption{VMware Workstation安装等待}
+\end{figure}
+
+（9）安装完成之后会出现VMware Workstation Pro安装向导已经完成，接下来点击页面上的许可证。
+
+（10）在输入许可证的页面我们需要在文件中找到注册码的文档并复制一条到秘钥中，然后点击输入按钮。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=1.45832in]{Figures/unit1/image16.png}
+\caption{密钥参考}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.33071in,height=3.44935in]{Figures/unit1/image17.png}
+\caption{VMware Workstation许可证认证}
+\end{figure}
+
+（11）点击完输入之后会再次出现VMware Workstation Pro安装向导已经完成的页面，只是这次的页面已经没有许可证的选项了，直接点击完成即可。到此我们已经完成了VMware虚拟机的安装。
+
+\subsubsection*{1.4.2 镜像下载}
+镜像下载地址：链接：\url{https://pan.baidu.com/s/1TE6AC9FJZbXY4JuNgAORpA?pwd=zht7} 提取码：zht7。
+
+下载好了镜像文件之后解压得到镜像文件。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.19685in,height=0.64687in]{Figures/unit1/image18.png}
+\caption{镜像文件解压缩}
+\end{figure}
+
+\subsubsection*{1.4.3 镜像导入至虚拟机}
+（1）回到桌面找到VMware虚拟机图标双击并打开虚拟机。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90223in,height=0.98425in]{Figures/unit1/image19.png}
+\hspace{0.3cm}
+\includegraphics[width=3.92620in,height=2.17049in]{Figures/unit1/image20.png}
+\caption{虚拟机导航UI}
+\end{figure}
+
+（2）点击打开虚拟机会出现以下的文件选择框，找到下载好的解压文件，并选中Ubuntu20-BitMeta.ovf文件后点击打开。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.39764in,height=3.03543in]{Figures/unit1/image21.png}
+\caption{选择对应镜像文件}
+\end{figure}
+
+（3）之后会出现存储新虚拟机的页面，在这里我们需要设置新虚拟机的名称以及新虚拟机的存储路径，最后点击导入。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.20472in,height=2.62598in]{Figures/unit1/image22.png}
+\caption{设置虚拟机名称及路径}
+\end{figure}
+
+（4）等待导入完成，导入完成之后会出现虚拟机的信息，这时候我们需要对虚拟机进行设置，设备的设置根据电脑的配置不同自行分配，但是最低要求是内存4G、处理器双核、硬盘50G。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.62684in,height=2.28441in]{Figures/unit1/image23.png}
+\caption{修改虚拟机设置系统地址}
+\end{figure}
+
+（5）点击开启虚拟机完成Ubuntu的镜像导入。至此OpenHarmony的开发环境已经搭建完成了，Ubuntu的密码是：123456。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.66142in,height=2.50780in]{Figures/unit1/image24.png}
+\caption{虚拟机启动完毕}
+\end{figure}
+
+\subsubsection*{1.4.4 源码目录}
+表是OpenHarmony源码目录。
+
+\begin{table}[H]
+\centering
+\caption{源码各目录及其描述}
+\begin{tabular}{|p{3.2cm}|p{8.8cm}|}
+\hline
+目录名 & 描述 \\
+\hline
+applications & 应用程序样例，包括camera等 \\
+\hline
+base & 基础软件服务子系统集\&硬件服务子系统集 \\
+\hline
+build & 组件化编译、构建和配置脚本 \\
+\hline
+developtools & 开发工具 \\
+\hline
+device & 设备相关文件 \\
+\hline
+docs & 说明文档 \\
+\hline
+drivers & 驱动子系统 \\
+\hline
+foundation & 系统基础能力子系统集 \\
+\hline
+kernel & 内核子系统 \\
+\hline
+prebuilts & 编译器及工具子系统 \\
+\hline
+productdefine & 产品定义 \\
+\hline
+test & 测试子系统 \\
+\hline
+third\_party & 开源第三方组件 \\
+\hline
+utils & 常用的工具集 \\
+\hline
+vendor & 厂商产品 \\
+\hline
+build.py & 编译脚本文件 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{任务总结}
+通过任务的学习，掌握了 DevEco Device Tool 在 Windows 系统的安装与配置，包括工具下载、依赖安装、插件部署等关键步骤，核心重点内容如下：
+
+（1）核心流程：工具下载→依赖检测与安装→插件部署→启动验证，按向导逐步操作即可完成。
+
+（2）关键要求：依赖工具版本需匹配（Python 3.8-3.9 64 位、VSCode 1.66.2+），否则会影响工具运行；安装路径不得包含中文字符，不建议安装到 C 盘，避免路径问题导致工具异常；工具以插件形式部署在 Visual Studio Code 上，安装后需通过 VSCode 启动并验证插件加载状态。
+
+\subsection{巩固练习}
+一、选择题
+
+1. DevEco Device Tool 依赖的 Python 版本范围是（ ）
+
+A. 3.6-3.7 B. 3.8-3.9 C. 3.10-3.11 D. 无明确要求
+
+2. DevEco Device Tool 的安装路径不能包含（ ）
+
+A. 英文字符 B. 数字 C. 中文字符 D. 下划线
+
+二、判断题
+
+1. DevEco Device Tool 可以直接安装，无需依赖其他工具（ ）
+
+2. DevEco Device Tool 支持源码级调试，可查看内存、变量、调用栈等信息（ ）
+
+三、简答题
+
+1. 简述 DevEco Device Tool 的核心功能特点。
+
+2. 安装 DevEco Device Tool 时，若检测到 Python 未安装，应如何处理？
+
+\section{welcome to openharmomy 编译}
+\subsection{任务提出}
+任务一中完成了基础开发环境的搭建，本任务将完成了一个基础代码框架的搭建用于验证开发环境的完整性，未来在创建其他模块或项目时也可作为参考模板使用。
+
+\subsection{任务分析}
+OpenHarmony支持 C/C++ 语言开发，采用 Windows+Ubuntu 混合开发模式，本任务具体实施分析如下：
+
+\begin{enumerate}
+\item 下载并安装VMware虚拟机；
+\item 按照向导导入本书制作的Ubuntu系统镜像；
+\item Visual Studio Code软件打开源码路径并了解OpenHarmony的源码目录结构。
+\end{enumerate}
+
+\subsection{知识准备}
+\subsubsection*{2.3.1 编译子系统基本概念及包含关系}
+HarmonyOS编译子系统是以GN和Ninja构建为基座，对构建和配置粒度进行部件化抽象、对内建模块进行功能增强、对业务模块进行功能扩展的系统，该系统提供以下基本功能：
+
+\begin{itemize}
+\item 以部件为最小粒度拼装产品和独立编译。
+\item 支持轻量、小型、标准三种系统的解决方案级版本构建，以及用于支撑应用开发者使用IDE开发的SDK开发套件的构建。
+\item 支持芯片解决方案厂商的灵活定制和独立编译。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.76806in,height=2.26181in]{Figures/unit1/image25.png}
+\end{figure}
+
+编译构建子系统框架如下图所示：
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.75724in,height=3.51887in]{Figures/unit1/image26.png}
+\caption{编译构建子系统框架}
+\end{figure}
+
+为了实现芯片解决方案、产品解决方案与OpenHarmony是解耦的、可插拔的，子系统、产品、部件、芯片解决方案、模块、特性和系统能力需遵循一定的规则，具体配置文件主要有五类，如表所示：
+
+\begin{table}[H]
+\centering
+\caption{配置文件路径及主要配置功能}
+\begin{tabular}{|p{3.5cm}|p{2.8cm}|p{6.0cm}|}
+\hline
+路径 & 常见文件名 & 主要配置功能 \\
+\hline
+每个模块源码目录 & BUILD.gn & 定义模块的构建规则（如源文件、依赖、输出类型） \\
+\hline
+子系统根目录 & bundle.json & 应用子元的元信息和构建配置 \\
+\hline
+子系统根目录 & ohos.build & 定义子系统的模块列表和编译目标 \\
+\hline
+vendor厂商目录 & config.json & 配置产品启用的子系统和特性 \\
+\hline
+具体设备demo目录 & .application\_config & 配置应用程序启动参数和运行环境 \\
+\hline
+编译build文件夹 & subsystem\_config.json & 定义所有子系统的路径和编译优先级 \\
+\hline
+\end{tabular}
+\end{table}
+
+在编译的时候，需要扫描相应的子系统配置文件，子系统配置文件包含以下三个文件，定义了子系统的名称和所在路径：
+
+（1）build文件夹下的subsystem\_config.json文件，主要包含子系统名称与路径信息，在preloader阶段被加载，根据子系统名称和路径信息查找该路径下的ohos.build文件。
+
+（2）product配置文件，在productdefine/common/products文件夹下，文件名为\{产品名称\}.json，在preloader阶段被加载。该配置文件主要包含产品名称，产品厂商，产品设备名，产品类型，产品对应子系统路径，产品所包含的部件等信息。配置该产品对应子系统时在该文件中添加product\_build\_path表示产品子系统目录，preloader阶段从该目录下加载对应子系统部件配置信息。
+
+（3）device配置文件，在productdefine/common/device文件夹下，文件名为\{产品设备名称\}.json，在preloader阶段被加载。该配置文件主要包含设备名称，设备厂商，设备的目标os与目标cpu，设备对应子系统路径等信息。配置该设备对应子系统时在该文件中添加device\_build\_path表示设备子系统目录，preloader阶段从该目录下加载对应子系统部件配置信息。
+
+编译构建子系统各个部分的关系：
+
+（1）子系统是部件的集合，部件是模块的集合，一个模块只能归属于一个部件；一个部件只能属于一个子系统；一个产品可以包含多个子系统。
+
+（2）通过产品配置文件配置一个产品包含的部件列表，部件不同的产品配置可以复用。
+
+（3）部件可以在不同的产品中实现有差异，通过变体或者特性feature实现。
+
+（4）模块就是编译子系统的一个编译目标，部件也可以是编译目标。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.76806in,height=1.97361in]{Figures/unit1/image27.png}
+\caption{编译构建子系统各个部分的关系}
+\end{figure}
+
+产品解决方案为基于开发板的完整产品，主要包含产品对OS的适配、部件拼装配置、启动配置和文件系统配置等。产品解决方案的源码路径规则为：vendor/\{产品解决方案厂商\}/\{产品名称\}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=4.64583in,height=2.77083in]{Figures/unit1/image28.png}
+\caption{产品解决方案的源码目录示例}
+\end{figure}
+
+\subsubsection*{2.3.2 OpenHarmony编译构建工具}
+Ninja：是一个专注于速度的小型构建系统。可以通过其他高级的编译系统生成其输入文件。Ninja核心是由C/C++编写的，同时有一部分辅助功能由python和shell实现，可以利用Ninja的开源代码进行各种个性化的编译定制。
+
+GN：Generate Ninja的缩写，用于产生Ninja文件。
+
+hb：OpenHarmony的命令行工具，用来执行编译命令。
+
+\textbf{hb工具使用命令说明}
+
+设置要编译的产品。
+
+\begin{quote}
+\texttt{hb set:}
+\end{quote}
+
+查看当前设置信息。
+
+\begin{quote}
+\texttt{hb env}
+\end{quote}
+
+清除out目录对应产品的编译产物，仅保留args.gn、build.log。
+
+\begin{quote}
+\texttt{hb clean}
+\end{quote}
+
+编译产品、开发板或者部件。
+
+\begin{quote}
+\texttt{hb build:}
+\end{quote}
+
+会按照设置好的代码路径、产品进行编译，编译选项使用与之前保持一致。-f选项将删除当前产品所有编译产品，等同于hb clean + hb build。
+
+\begin{quote}
+\texttt{hb build [component\_name]}
+\end{quote}
+
+基于设置好的产品对应的单板、内核，单独编译组件，例如：hb buildkv\_store。
+
+\begin{quote}
+\texttt{hb build -p ipcamera@hisilicon}
+\end{quote}
+
+免set编译产品，该命令可以跳过set步骤，直接编译产品。
+
+\begin{quote}
+单独执行\texttt{hb build}
+\end{quote}
+
+在device/device company/board下单独执行hb build会进入内核选择界面，选择完成后会根据当前路径的单板、选择的内核编译出仅包含内核、驱动的镜像。
+
+\subsubsection*{2.3.3 编译构建子系统流程}
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.76806in,height=3.68194in]{Figures/unit1/image29.png}
+\caption{编译构建子系统流程图}
+\end{figure}
+
+hb build：编译产品、开发板或者部件。编译主要过程如下：
+
+（1）读取编译配置：根据产品选择的开发板，读取开发板config.gni文件内容，主要包括编译工具链、编译链接命令和选项等。
+
+（2）调用GN：调用gn gen命令，读取产品配置生成产品解决方案out目录和Ninja文件。
+
+（3）调用Ninja：调用ninja -C out/board/product启动编译。
+
+（4）系统镜像打包：将部件编译产物打包，设置文件属性和权限，制作文件系统镜像。
+
+\subsection{任务实现}
+\subsubsection*{2.4.1}
+
+\subsubsection*{2.4.2}
+
+\subsubsection*{2.4.3}
+
+\subsection{任务总结}
+
+\subsection{巩固练习}
+
+\section{烧录测试运行}
+\subsection{任务提出}
+代码编译是将源码转为设备可执行的二进制文件，只有通过烧录把程序写入硬件芯片的存储区域，硬件才能加载并运行程序，实现对应的功能逻辑。不烧录则程序仅存在于电脑，无法在目标硬件上执行。本任务将介绍如何将任务二开发编译而得的文件烧录至开发板中，验证代码编写的准确性。
+
+\subsection{任务分析}
+Windows系统中使用Flash\_Download\_Tool工具将bin文件烧录至
+
+OpenHarmony支持 C/C++ 语言开发，采用 Windows+Ubuntu 混合开发模式，本任务具体实施分析如下：
+
+\begin{enumerate}
+\item flash\_download\_tool工具下载及使用；
+\item 进入下载页面，填入需要烧录的bin文件和对应的烧录地址，并根据自己实际需求填入SPI SPEED、SPI MODE、COM及BAUD；
+\item 烧录下载结束运行串口软件调试。
+\end{enumerate}
+
+\subsection{知识准备}
+\subsubsection*{3.3.1 编译二进制文件介绍}
+可实用该命令查看生成的固件。
+
+\begin{quote}
+\texttt{ls out/niobeu4/iotlink/bin/}
+\end{quote}
+
+\begin{table}[H]
+\centering
+\caption{各固件用途}
+\begin{tabular}{|p{3.5cm}|p{8.5cm}|}
+\hline
+固件名称 & 用途 \\
+\hline
+OHOS\_Image.bin & OpenHarmony内核及应用镜像文件 \\
+\hline
+bootloader.bin & 启动引导镜像文件 \\
+\hline
+partitions.bin & 分区表镜像文件 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{3.3.2 Flash下载工具使用指南}
+\textbf{ChipType：选择芯片类型}
+
+\textbf{WorkMode：}
+
+\begin{itemize}
+\item \textbf{Develop：使用绝对路径，仅支持单设备}
+\item \textbf{Factory：使用相对路径（推荐），自动保存配置，默认锁定需解锁编辑}
+\end{itemize}
+
+\subsubsection*{3.3.3 串口调试助手使用指南}
+
+\subsection{任务实现}
+\subsubsection*{3.4.1 串口端口号检查}
+连接开发板的TypeC口到PC，查看设备管理器，即可确定串口端口号。
+
+设备管理器图检查如图所示。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.76806in]{Figures/unit1/image30.png}
+\caption{设备管理器查询设备端口号}
+\end{figure}
+
+\subsubsection*{3.4.2 flash\_download\_tool配置}
+进入下载页面，填入需要烧录的bin文件和对应的烧录地址，并根据自己实际需求填入SPI SPEED速率、SPI MODE模式、COM端口号及BAUD波特率。
+
+固件对应烧录地址如下。
+
+\begin{quote}
+\texttt{bootloader.bin ----------> 0x1000}\\
+\texttt{partitions.bin ----------> 0x8000}\\
+\texttt{OHOS\_Image.bin ----------> 0x10000}
+\end{quote}
+
+（1）烧录设置页面图。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=3.0in]{Figures/unit1/image31.png}
+\hspace{0.3cm}
+\includegraphics[width=2.55906in,height=3.87836in]{Figures/unit1/image32.png}
+\caption{烧录程序设置}
+\end{figure}
+
+（2）点击START开始下载
+
+下载过程中，下载工具会读取flash的信息和芯片的MAC地址。我们可以通过勾选框选择是否烧录该文件，一般我们在首次烧录时会全部烧录，为了加快开发效率，调试时只需烧录OHOS\_Image.bin即可。下载完成后，可以看到如下提示。
+
+（3）点击START后，使主板进入烧录状态。
+
+（4）烧录成功页面图。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=5.0in]{Figures/unit1/image33.png}
+\caption{烧录完毕提示}
+\end{figure}
+
+\subsubsection*{3.4.3 串口调试助手测试}
+
+\subsection{任务总结}
+
+\subsection{巩固练习}
